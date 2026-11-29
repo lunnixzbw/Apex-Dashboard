@@ -29,3 +29,14 @@ export const Steps = ({ items }: { items: { title: string; body: React.ReactNode
 export const Note = ({ children }: { children: React.ReactNode }) => (
   <div className="mt-5 rounded-xl border border-site-ink/15 bg-site-ink/[0.04] p-4 text-sm leading-relaxed text-site-muted">{children}</div>
 );
+
+export const VarTable = ({ rows }: { rows: { key: string; desc: React.ReactNode }[] }) => (
+  <div className="mt-4 overflow-hidden rounded-xl border border-site-ink/10">
+    {rows.map((r, i) => (
+      <div key={r.key} className={`flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-4 ${i > 0 ? "border-t border-site-ink/10" : ""}`}>
+        <code className="w-fit shrink-0 rounded-md border border-site-ink/10 bg-site-ink/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-site-ink sm:w-44">{r.key}</code>
+        <span className="text-sm text-site-muted">{r.desc}</span>
+      </div>
+    ))}
+  </div>
+);

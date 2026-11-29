@@ -4,7 +4,7 @@ import { DOCS_URL, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-const DOCS_PAGES = ["", "/setup", "/verification", "/commands", "/faq"];
+const DOCS_PAGES = ["", "/setup", "/verification", "/commands", "/variables", "/faq"];
 const MAIN_PAGES: [string, MetadataRoute.Sitemap[number]["changeFrequency"], number][] = [
   ["", "weekly", 1],
   ["/features", "monthly", 0.9],

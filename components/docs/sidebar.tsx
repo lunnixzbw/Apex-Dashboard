@@ -2,7 +2,7 @@
 
 import React from "react";
 import { usePathname } from "next/navigation";
-import { BookOpen, HelpCircle, Rocket, ShieldCheck, Terminal } from "lucide-react";
+import { BookOpen, Braces, HelpCircle, Rocket, ShieldCheck, Terminal } from "lucide-react";
 import { docsHref } from "@/lib/site";
 
 const ITEMS = [
@@ -10,6 +10,7 @@ const ITEMS = [
   { label: "Setup guide", path: "/setup", icon: Rocket },
   { label: "Verification", path: "/verification", icon: ShieldCheck },
   { label: "Commands", path: "/commands", icon: Terminal },
+  { label: "Variables", path: "/variables", icon: Braces },
   { label: "FAQ", path: "/faq", icon: HelpCircle },
 ];
 

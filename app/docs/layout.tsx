@@ -5,7 +5,7 @@ import { BRAND, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { default: "Documentation", template: `%s | ${BRAND} Docs` },
-  description: `${BRAND} documentation: setup guide, verification, every command and frequently asked questions.`,
+  description: `${BRAND} documentation: setup guide, verification, every command, every variable and frequently asked questions.`,
 };
 
 // `base` makes the nav and footer links point at the main site, because on docs.<domain> a relative "/features" would not exist.
