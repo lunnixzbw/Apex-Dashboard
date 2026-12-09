@@ -20,7 +20,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BadgeCheck, BarChart3, BarChartHorizontal, BellRing, Cake, ClipboardList, Crown, Flame, FlaskConical, Gift, Inbox, LayoutDashboard, LayoutGrid, Lightbulb, Lock, MessageSquareQuote, Palette, PartyPopper, ScrollText, Share2, Smile, Star, Swords, Tag, Trash2, TrendingUp, UserPlus, Wallet
+  BadgeCheck, BarChart3, BarChartHorizontal, BellRing, Cake, ClipboardList, Crown, Flame, FlaskConical, Gift, History, Inbox, LayoutDashboard, LayoutGrid, Lightbulb, Lock, MessageSquareQuote, Palette, PartyPopper, ScrollText, Share2, Smile, Star, Swords, Tag, Trash2, TrendingUp, UserPlus, Wallet
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { 
@@ -90,6 +90,7 @@ export function GuildTabs({ guildId }: { guildId: string }) {
     { name: "Polls", href: `/dashboard/guild/${guildId}/polls`, icon: BarChart3 },
     { name: "YouTube", href: `/dashboard/guild/${guildId}/youtube`, icon: Youtube },
     { name: "Mod Log", href: `/dashboard/guild/${guildId}/modlog`, icon: ScrollText },
+    { name: "Audit Timeline", href: `/dashboard/guild/${guildId}/timeline`, icon: History },
     { name: "Auto Delete", href: `/dashboard/guild/${guildId}/autodelete`, icon: Trash2 },
     { name: "Stats Channels", href: `/dashboard/guild/${guildId}/serverstats`, icon: BarChartHorizontal },
     { name: "Welcome", href: `/dashboard/guild/${guildId}/welcome`, icon: PartyPopper },

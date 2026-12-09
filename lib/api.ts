@@ -148,6 +148,7 @@ export const api = {
   createPoll: (g: string, body: any) => request<any>(`/guilds/${g}/polls`, { method: "POST", body: JSON.stringify(body) }),
   endPoll: (g: string, id: number) => request<any>(`/guilds/${g}/polls/${id}/end`, { method: "POST", body: "{}" }),
   deletePoll: (g: string, id: number) => request<any>(`/guilds/${g}/polls/${id}`, { method: "DELETE" }),
+  getTimeline: (g: string, page = 1, type?: string) => request<any>(`/guilds/${g}/timeline?page=${page}${type ? `&type=${encodeURIComponent(type)}` : ""}`),
   getModLog: (g: string) => request<any>(`/guilds/${g}/modlog`),
   updateModLog: (g: string, body: any) => request<any>(`/guilds/${g}/modlog`, { method: "PATCH", body: JSON.stringify(body) }),
   updateWarnConfig: (g: string, body: any) => request<any>(`/guilds/${g}/warnconfig`, { method: "PATCH", body: JSON.stringify(body) }),
