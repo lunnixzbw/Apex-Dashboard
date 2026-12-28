@@ -20,6 +20,7 @@ import React, { useState, useEffect } from "react";
 import { MessageSquare, Save, RefreshCcw, Send } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import { MessageStyle } from "@/components/dashboard/components/design-editor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -108,6 +109,8 @@ export default function JoinDMPage({ params }: { params: { guildId: string } }) 
           </div>
         </CardContent>
       </Card>
+
+      <MessageStyle guildId={params.guildId} slot="joindm" title="Join DM style" />
 
       <Card className="border-blue-500/20 bg-blue-500/5">
         <CardHeader>

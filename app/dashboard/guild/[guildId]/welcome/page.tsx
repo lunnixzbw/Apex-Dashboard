@@ -18,6 +18,7 @@ import React from "react";
 import { SmilePlus } from "lucide-react";
 import dynamic from "next/dynamic";
 import { api } from "@/lib/api";
+import { MessageStyle } from "@/components/dashboard/components/design-editor";
 
 const WelcomeForm = dynamic(() => import("@/components/dashboard/welcome-form").then(mod => mod.WelcomeForm), {
   loading: () => <div className="h-96 w-full animate-pulse bg-site-ink/[0.02] rounded-3xl" />
@@ -44,6 +45,13 @@ export default async function WelcomePage({ params }: { params: { guildId: strin
       </div>
 
       <WelcomeForm initialConfig={welcomeData} channels={channelsData} guildId={params.guildId} />
+
+      {welcomeData.panel_id ? (
+        <MessageStyle guildId={params.guildId} slot={`welcome:${welcomeData.panel_id}`} title="Welcome message style"
+          starter={[{ type: "container", color: "", spoiler: false, blocks: [{ type: "section", content: "## Welcome {user}!\nYou are member #{membercount} of **{server}**.", accessory: "thumbnail", thumbnail: "{user_avatar}", button: { id: "starter01", style: "secondary", label: "Button", emoji: "", disabled: false } }] }]} />
+      ) : (
+        <p className="text-sm text-site-faint">Save your welcome settings once, then reload to build it with components.</p>
+      )}
     </div>
   );
 }

@@ -24,6 +24,7 @@ import {
   Menu, X, Bell, User, Search, ChevronRight, Star, Sparkles, LogOut,
   LifeBuoy, ChevronDown, Bot, Shield, Youtube, Copy
 } from "lucide-react";
+import { ProRibbon } from "@/components/pro-ribbon";
 import {
   PenLine, UsersRound, BadgeCheck, BarChart3, BarChartHorizontal, BellRing, Cake, ClipboardList, Crown, Eye, Flame, FlaskConical, Gift, Inbox, LayoutGrid, Lightbulb, Link2, Lock, Mail, MessageSquareQuote, Mic, Palette, PartyPopper, QrCode, Rocket, ScrollText, Share2, ShieldAlert, Smile, SmilePlus, Swords, Tag, Trash2, TrendingUp, UserPlus, Volume2, Wallet
 } from "lucide-react";
@@ -129,7 +130,7 @@ export default function DashboardLayout({
             { name: "Anti-Raid", href: `/dashboard/guild/${currentGuildId}/antiraid`, icon: ShieldAlert },
             { name: "Automod", href: `/dashboard/guild/${currentGuildId}/automod`, icon: ShieldCheck },
             { name: "Verification", href: `/dashboard/guild/${currentGuildId}/verification`, icon: BadgeCheck },
-            { name: "Anti-Betray", href: `/dashboard/guild/${currentGuildId}/antibetray`, icon: ShieldAlert },
+            { name: "Anti-Betray", href: `/dashboard/guild/${currentGuildId}/antibetray`, icon: ShieldAlert, pro: true },
             { name: "Honeypot", href: `/dashboard/guild/${currentGuildId}/honeypot`, icon: FlaskConical },
             { name: "Jail", href: `/dashboard/guild/${currentGuildId}/jail`, icon: Lock },
           ],
@@ -138,15 +139,15 @@ export default function DashboardLayout({
           name: "Engagement",
           items: [
             { name: "Welcome", href: `/dashboard/guild/${currentGuildId}/welcome`, icon: PartyPopper },
-            { name: "Tag Supporter", href: `/dashboard/guild/${currentGuildId}/tagsupporter`, icon: Crown },
+            { name: "Tag Supporter", href: `/dashboard/guild/${currentGuildId}/tagsupporter`, icon: Crown, pro: true },
             { name: "Autoresponder", href: `/dashboard/guild/${currentGuildId}/autoresponder`, icon: MessageSquareQuote },
-            { name: "YouTube", href: `/dashboard/guild/${currentGuildId}/youtube`, icon: Youtube },
+            { name: "YouTube", href: `/dashboard/guild/${currentGuildId}/youtube`, icon: Youtube, pro: true },
             { name: "Leveling", href: `/dashboard/guild/${currentGuildId}/leveling`, icon: TrendingUp },
-            { name: "Vanity Roles", href: `/dashboard/guild/${currentGuildId}/vanityroles`, icon: Link2 },
+            { name: "Vanity Roles", href: `/dashboard/guild/${currentGuildId}/vanityroles`, icon: Link2, pro: true },
             { name: "Auto Role", href: `/dashboard/guild/${currentGuildId}/autorole`, icon: UserPlus },
             { name: "Auto React", href: `/dashboard/guild/${currentGuildId}/autoreact`, icon: SmilePlus },
             { name: "Reaction Roles", href: `/dashboard/guild/${currentGuildId}/reactionroles`, icon: Smile },
-            { name: "Join DM", href: `/dashboard/guild/${currentGuildId}/joindm`, icon: Mail },
+            { name: "Join DM", href: `/dashboard/guild/${currentGuildId}/joindm`, icon: Mail, pro: true },
             { name: "Embed Creator", href: `/dashboard/guild/${currentGuildId}/embed`, icon: PenLine },
             { name: "Invites", href: `/dashboard/guild/${currentGuildId}/invites`, icon: Share2 },
             { name: "Tracking", href: `/dashboard/guild/${currentGuildId}/tracking`, icon: Eye },
@@ -159,7 +160,7 @@ export default function DashboardLayout({
             { name: "Applications", href: `/dashboard/guild/${currentGuildId}/applications`, icon: ClipboardList },
             { name: "App Panels", href: `/dashboard/guild/${currentGuildId}/application-panels`, icon: LayoutGrid },
             { name: "Submissions", href: `/dashboard/guild/${currentGuildId}/submissions`, icon: Inbox },
-            { name: "Boost Message", href: `/dashboard/guild/${currentGuildId}/boost`, icon: Rocket },
+            { name: "Boost Message", href: `/dashboard/guild/${currentGuildId}/boost`, icon: Rocket, pro: true },
             { name: "Server Tag", href: `/dashboard/guild/${currentGuildId}/servertag`, icon: Tag },
             { name: "Birthdays", href: `/dashboard/guild/${currentGuildId}/birthdays`, icon: Cake },
             { name: "Welcome Streaks", href: `/dashboard/guild/${currentGuildId}/streaks`, icon: Flame },
@@ -181,10 +182,11 @@ export default function DashboardLayout({
         {
           name: "Premium",
           items: [
-            { name: "AI Chat", href: `/dashboard/guild/${currentGuildId}/aichat`, icon: Sparkles },
-            { name: "Bot Profile", href: `/dashboard/guild/${currentGuildId}/botprofile`, icon: Bot },
+            { name: "AI Chat", href: `/dashboard/guild/${currentGuildId}/aichat`, icon: Sparkles, pro: true },
+            { name: "Bot Profile", href: `/dashboard/guild/${currentGuildId}/botprofile`, icon: Bot, pro: true },
           ],
         },
+        { name: "Components", href: `/dashboard/guild/${currentGuildId}/components`, icon: LayoutGrid },
         { name: "Settings", href: `/dashboard/guild/${currentGuildId}/settings`, icon: Settings },
         { name: "Back to Servers", href: "/dashboard/guilds", icon: Server },
       ]
@@ -281,7 +283,7 @@ export default function DashboardLayout({
                           key={subItem.name}
                           href={subItem.href}
                           className={cn(
-                            "flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-300 group text-[13px] font-bold",
+                            "relative overflow-hidden flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-300 group text-[13px] font-bold",
                             isActive
                               ? "bg-site-ink/10 text-site-ink border border-site-ink/20 shadow-[0_0_20px_rgb(var(--site-ink)/0.1)]"
                               : "text-site-muted hover:bg-site-ink/[0.03] hover:text-site-ink"
@@ -296,6 +298,7 @@ export default function DashboardLayout({
                             )}
                           />
                           {subItem.name}
+                          {subItem.pro && <ProRibbon />}
                           {isActive && (
                             <div className="ml-auto w-1.5 h-1.5 rounded-full bg-site-ink animate-pulse shadow-[0_0_10px_rgb(var(--site-ink)/0.5)]" />
                           )}

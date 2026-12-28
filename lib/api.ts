@@ -119,6 +119,13 @@ export const api = {
   getChannels: (guildId: string) => request<DiscordChannel[]>(`/guilds/${guildId}/channels`),
   getRoles: (guildId: string) => request<DiscordRole[]>(`/guilds/${guildId}/roles`),
 
+  // Component (V2) messages
+  getComponents: (g: string) => request<{ items: { slot: string; name: string }[] }>(`/guilds/${g}/components`),
+  getComponentSlot: (g: string, slot: string) => request<any>(`/guilds/${g}/components/slot/${encodeURIComponent(slot)}`),
+  saveComponentSlot: (g: string, slot: string, body: any) => request<any>(`/guilds/${g}/components/slot/${encodeURIComponent(slot)}`, { method: "PUT", body: JSON.stringify(body) }),
+  deleteComponentSlot: (g: string, slot: string) => request<any>(`/guilds/${g}/components/slot/${encodeURIComponent(slot)}`, { method: "DELETE" }),
+  sendComponent: (g: string, slot: string, channel_id: string) => request<{ jump_url: string }>(`/guilds/${g}/components/send`, { method: "POST", body: JSON.stringify({ slot, channel_id }) }),
+
   // Boost message + server tag
   getBoost: (g: string) => request<any>(`/guilds/${g}/boost`),
   updateBoost: (g: string, body: any) => request<any>(`/guilds/${g}/boost`, { method: "PATCH", body: JSON.stringify(body) }),

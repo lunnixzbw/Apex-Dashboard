@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Save, Send } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import { MessageStyle } from "@/components/dashboard/components/design-editor";
 
 const card = "rounded-3xl border border-site-ink/10 bg-site-card p-6";
 const field = "w-full rounded-xl border border-site-ink/10 bg-site-card/40 px-3 py-2.5 text-sm text-site-ink outline-none focus:border-site-ink/20";
@@ -89,6 +90,7 @@ export default function BoostPage({ params }: { params: { guildId: string } }) {
           {cfg.footer && <p className="mt-3 text-[11px] text-zinc-400">{sample(cfg.footer)}</p>}
         </div>
       </div>
+      <MessageStyle guildId={gid} slot="boost" title="Boost message style" />
     </div>
   );
 }

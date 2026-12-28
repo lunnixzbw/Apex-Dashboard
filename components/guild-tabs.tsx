@@ -23,6 +23,7 @@ import {
   BadgeCheck, BarChart3, BarChartHorizontal, BellRing, Cake, ClipboardList, Crown, Flame, FlaskConical, Gift, History, Inbox, LayoutDashboard, LayoutGrid, Lightbulb, Lock, MessageSquareQuote, Palette, PartyPopper, ScrollText, Share2, Smile, Star, Swords, Tag, Trash2, TrendingUp, UserPlus, Wallet
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ProRibbon } from "@/components/pro-ribbon";
 import { 
   ShieldCheck, Youtube,
   Ticket, 
@@ -54,6 +55,7 @@ interface Tab {
   name: string;
   href: string;
   icon: any;
+  pro?: boolean;
 }
 
 export function GuildTabs({ guildId }: { guildId: string }) {
@@ -79,7 +81,7 @@ export function GuildTabs({ guildId }: { guildId: string }) {
     { name: "Applications", href: `/dashboard/guild/${guildId}/applications`, icon: ClipboardList },
     { name: "App Panels", href: `/dashboard/guild/${guildId}/application-panels`, icon: LayoutGrid },
     { name: "Submissions", href: `/dashboard/guild/${guildId}/submissions`, icon: Inbox },
-    { name: "Boost Message", href: `/dashboard/guild/${guildId}/boost`, icon: Rocket },
+    { name: "Boost Message", href: `/dashboard/guild/${guildId}/boost`, icon: Rocket, pro: true },
     { name: "Server Tag", href: `/dashboard/guild/${guildId}/servertag`, icon: Tag },
     { name: "Birthdays", href: `/dashboard/guild/${guildId}/birthdays`, icon: Cake },
     { name: "Welcome Streaks", href: `/dashboard/guild/${guildId}/streaks`, icon: Flame },
@@ -88,7 +90,7 @@ export function GuildTabs({ guildId }: { guildId: string }) {
     { name: "Role Reminders", href: `/dashboard/guild/${guildId}/role-reminders`, icon: BellRing },
     { name: "Giveaways", href: `/dashboard/guild/${guildId}/giveaways`, icon: Gift },
     { name: "Polls", href: `/dashboard/guild/${guildId}/polls`, icon: BarChart3 },
-    { name: "YouTube", href: `/dashboard/guild/${guildId}/youtube`, icon: Youtube },
+    { name: "YouTube", href: `/dashboard/guild/${guildId}/youtube`, icon: Youtube, pro: true },
     { name: "Mod Log", href: `/dashboard/guild/${guildId}/modlog`, icon: ScrollText },
     { name: "Audit Timeline", href: `/dashboard/guild/${guildId}/timeline`, icon: History },
     { name: "Auto Delete", href: `/dashboard/guild/${guildId}/autodelete`, icon: Trash2 },
@@ -98,22 +100,23 @@ export function GuildTabs({ guildId }: { guildId: string }) {
     { name: "Invites", href: `/dashboard/guild/${guildId}/invites`, icon: Share2 },
     { name: "Auto Role", href: `/dashboard/guild/${guildId}/autorole`, icon: UserPlus },
     { name: "Voice Role", href: `/dashboard/guild/${guildId}/invcrole`, icon: Volume2 },
-    { name: "Join DM", href: `/dashboard/guild/${guildId}/joindm`, icon: Mail },
+    { name: "Join DM", href: `/dashboard/guild/${guildId}/joindm`, icon: Mail, pro: true },
     { name: "Custom Roles", href: `/dashboard/guild/${guildId}/customroles`, icon: Palette },
     { name: "Verification", href: `/dashboard/guild/${guildId}/verification`, icon: BadgeCheck },
     { name: "Leveling", href: `/dashboard/guild/${guildId}/leveling`, icon: TrendingUp },
-    { name: "Anti-Betray", href: `/dashboard/guild/${guildId}/antibetray`, icon: ShieldAlert },
+    { name: "Anti-Betray", href: `/dashboard/guild/${guildId}/antibetray`, icon: ShieldAlert, pro: true },
     { name: "Jail", href: `/dashboard/guild/${guildId}/jail`, icon: Lock },
-    { name: "Tag Supporter", href: `/dashboard/guild/${guildId}/tagsupporter`, icon: Crown },
+    { name: "Tag Supporter", href: `/dashboard/guild/${guildId}/tagsupporter`, icon: Crown, pro: true },
     { name: "Honeypot", href: `/dashboard/guild/${guildId}/honeypot`, icon: FlaskConical },
     { name: "UPI", href: `/dashboard/guild/${guildId}/upi`, icon: Wallet },
-    { name: "AI Chat", href: `/dashboard/guild/${guildId}/aichat`, icon: Sparkles },
-    { name: "Bot Profile", href: `/dashboard/guild/${guildId}/botprofile`, icon: Bot },
+    { name: "AI Chat", href: `/dashboard/guild/${guildId}/aichat`, icon: Sparkles, pro: true },
+    { name: "Bot Profile", href: `/dashboard/guild/${guildId}/botprofile`, icon: Bot, pro: true },
     { name: "Reaction Roles", href: `/dashboard/guild/${guildId}/reactionroles`, icon: Smile },
     { name: "Join to Create", href: `/dashboard/guild/${guildId}/j2c`, icon: Mic },
-    { name: "Vanity Roles", href: `/dashboard/guild/${guildId}/vanityroles`, icon: Link2 },
+    { name: "Vanity Roles", href: `/dashboard/guild/${guildId}/vanityroles`, icon: Link2, pro: true },
     { name: "Auto React", href: `/dashboard/guild/${guildId}/autoreact`, icon: SmilePlus },
     { name: "Logging", href: `/dashboard/guild/${guildId}/logging`, icon: FileText },
+    { name: "Components", href: `/dashboard/guild/${guildId}/components`, icon: LayoutGrid },
     { name: "Settings", href: `/dashboard/guild/${guildId}/settings`, icon: Settings },
   ].filter(tab => tab.href); // Filter out any undefined hrefs
 
@@ -143,7 +146,8 @@ export function GuildTabs({ guildId }: { guildId: string }) {
               className="shrink-0"
             >
               <div className={cn(
-                "flex items-center gap-2.5 px-6 py-2.5 rounded-[14px] text-[11px] font-black uppercase tracking-wider transition-all duration-500 whitespace-nowrap",
+                "relative overflow-hidden flex items-center gap-2.5 px-6 py-2.5 rounded-[14px] text-[11px] font-black uppercase tracking-wider transition-all duration-500 whitespace-nowrap",
+                tab.pro && "pr-9",
                 "hover:bg-site-ink/[0.06] hover:text-site-ink",
                 isActive 
                   ? "bg-primary text-site-bg shadow-lg shadow-primary/30 ring-1 ring-site-ink/10" 
@@ -151,6 +155,7 @@ export function GuildTabs({ guildId }: { guildId: string }) {
               )}>
                 <tab.icon className={cn("h-3.5 w-3.5", isActive ? "animate-pulse" : "opacity-50")} />
                 {tab.name}
+                {tab.pro && <ProRibbon />}
               </div>
             </Link>
           );

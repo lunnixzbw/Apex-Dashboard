@@ -50,6 +50,8 @@ interface TicketsFormProps {
 }
 
 // Renders a Discord emoji: custom <:name:id> as an image, anything else as plain text.
+import { MessageStyle } from "@/components/dashboard/components/design-editor";
+
 export function EmojiView({ value, className = "h-6 w-6" }: { value?: string | null; className?: string }) {
   const m = /^<(a?):([\w]+):(\d{15,25})>$/.exec((value || "").trim());
   if (m) {
@@ -702,6 +704,9 @@ export function TicketsForm({ initialConfig, guildId, channels = [], roles = [] 
               </div>
             </section>
           )}
+
+          {configured && panelId ? <MessageStyle guildId={guildId} slot={`ticketpanel:${panelId}`} title="Panel message style" /> : null}
+          {configured && <MessageStyle guildId={guildId} slot="ticketwelcome" title="Opened ticket style" />}
 
           {/* Opened ticket message */}
           {configured && (
