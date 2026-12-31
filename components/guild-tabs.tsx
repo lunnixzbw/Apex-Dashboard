@@ -20,7 +20,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BadgeCheck, BarChart3, BarChartHorizontal, BellRing, Cake, ClipboardList, Crown, Flame, FlaskConical, Gift, History, Inbox, LayoutDashboard, LayoutGrid, Lightbulb, Lock, MessageSquareQuote, Palette, PartyPopper, ScrollText, Share2, Smile, Star, Swords, Tag, Trash2, TrendingUp, UserPlus, Wallet
+  BadgeCheck, BarChart3, BarChartHorizontal, BellRing, Cake, ClipboardList, Crown, Flame, FlaskConical, Gift, History, Inbox, LayoutDashboard, LayoutGrid, Lightbulb, Lock, MessageSquareQuote, Palette, PartyPopper, ScrollText, Share2, Smile, Star, Swords, Tag, Trash2, TrendingUp, UserPlus, Wallet, LogOut
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ProRibbon } from "@/components/pro-ribbon";
@@ -96,6 +96,7 @@ export function GuildTabs({ guildId }: { guildId: string }) {
     { name: "Auto Delete", href: `/dashboard/guild/${guildId}/autodelete`, icon: Trash2 },
     { name: "Stats Channels", href: `/dashboard/guild/${guildId}/serverstats`, icon: BarChartHorizontal },
     { name: "Welcome", href: `/dashboard/guild/${guildId}/welcome`, icon: PartyPopper },
+    { name: "Farewell", href: `/dashboard/guild/${guildId}/farewell`, icon: LogOut },
     { name: "Autoresponder", href: `/dashboard/guild/${guildId}/autoresponder`, icon: MessageSquareQuote },
     { name: "Invites", href: `/dashboard/guild/${guildId}/invites`, icon: Share2 },
     { name: "Auto Role", href: `/dashboard/guild/${guildId}/autorole`, icon: UserPlus },

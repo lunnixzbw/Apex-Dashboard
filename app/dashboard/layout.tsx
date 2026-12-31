@@ -139,6 +139,7 @@ export default function DashboardLayout({
           name: "Engagement",
           items: [
             { name: "Welcome", href: `/dashboard/guild/${currentGuildId}/welcome`, icon: PartyPopper },
+            { name: "Farewell", href: `/dashboard/guild/${currentGuildId}/farewell`, icon: LogOut },
             { name: "Tag Supporter", href: `/dashboard/guild/${currentGuildId}/tagsupporter`, icon: Crown, pro: true },
             { name: "Autoresponder", href: `/dashboard/guild/${currentGuildId}/autoresponder`, icon: MessageSquareQuote },
             { name: "YouTube", href: `/dashboard/guild/${currentGuildId}/youtube`, icon: Youtube, pro: true },

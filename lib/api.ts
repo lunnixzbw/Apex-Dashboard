@@ -258,6 +258,10 @@ export const api = {
       body: JSON.stringify(data),
     }),
 
+  getFarewell: (guildId: string) => request<any>(`/guilds/${guildId}/farewell`),
+  updateFarewell: (guildId: string, data: any) =>
+    request<{ status: string }>(`/guilds/${guildId}/farewell`, { method: "PATCH", body: JSON.stringify(data) }),
+
   getYoutube: (guildId: string) => request<any>(`/guilds/${guildId}/youtube`),
   addYoutube: (guildId: string, data: any) =>
     request<any>(`/guilds/${guildId}/youtube`, { method: "POST", body: JSON.stringify(data) }),
