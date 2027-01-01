@@ -23,7 +23,7 @@ const tiers = [
 const mk = (product: Product, rupees: number[]): Plan[] =>
   tiers.map((t, i) => ({ id: `${product}_${t.key}`, product, name: t.name, days: t.days, amount: rupees[i] * 100, servers: 1, badge: t.badge, lifetime: t.days === 0 }));
 
-export const PREMIUM_PLANS = mk("premium", [20, 80, 200, 800, 950]);
+export const PREMIUM_PLANS = mk("premium", [20, 80, 200, 800, 199]);
 export const NOPREFIX_PLANS = mk("noprefix", [10, 40, 100, 300, 500]);
 export const PLANS: Plan[] = [...PREMIUM_PLANS, ...NOPREFIX_PLANS];
 
