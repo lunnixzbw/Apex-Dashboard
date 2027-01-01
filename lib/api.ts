@@ -262,6 +262,12 @@ export const api = {
   updateFarewell: (guildId: string, data: any) =>
     request<{ status: string }>(`/guilds/${guildId}/farewell`, { method: "PATCH", body: JSON.stringify(data) }),
 
+  getFeedback: (guildId: string) => request<any>(`/guilds/${guildId}/feedback`),
+  updateFeedback: (guildId: string, data: any) =>
+    request<{ status: string }>(`/guilds/${guildId}/feedback`, { method: "PATCH", body: JSON.stringify(data) }),
+  sendFeedbackPanel: (guildId: string) =>
+    request<{ status: string }>(`/guilds/${guildId}/feedback/panel`, { method: "POST" }),
+
   getYoutube: (guildId: string) => request<any>(`/guilds/${guildId}/youtube`),
   addYoutube: (guildId: string, data: any) =>
     request<any>(`/guilds/${guildId}/youtube`, { method: "POST", body: JSON.stringify(data) }),

@@ -97,6 +97,7 @@ export function GuildTabs({ guildId }: { guildId: string }) {
     { name: "Stats Channels", href: `/dashboard/guild/${guildId}/serverstats`, icon: BarChartHorizontal },
     { name: "Welcome", href: `/dashboard/guild/${guildId}/welcome`, icon: PartyPopper },
     { name: "Farewell", href: `/dashboard/guild/${guildId}/farewell`, icon: LogOut },
+    { name: "Feedback", href: `/dashboard/guild/${guildId}/feedback`, icon: Star },
     { name: "Autoresponder", href: `/dashboard/guild/${guildId}/autoresponder`, icon: MessageSquareQuote },
     { name: "Invites", href: `/dashboard/guild/${guildId}/invites`, icon: Share2 },
     { name: "Auto Role", href: `/dashboard/guild/${guildId}/autorole`, icon: UserPlus },
