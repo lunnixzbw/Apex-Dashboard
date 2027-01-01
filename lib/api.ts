@@ -381,6 +381,11 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(data),
     }),
+  copyRR: (guildId: string, data: { target_guild_id: string; target_channel_id: string; create_roles: boolean }) =>
+    request<{ copied: number; total: number; created_roles: string[]; problems: string[] }>(`/guilds/${guildId}/reactionroles/copy`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
   getInvites: (guildId: string) => request<any>(`/guilds/${guildId}/invites`),
   updateInvites: (guildId: string, data: any) =>
     request<{ status: string }>(`/guilds/${guildId}/invites`, {

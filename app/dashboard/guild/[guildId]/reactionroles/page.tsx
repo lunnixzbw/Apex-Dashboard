@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
+import { ReactionRolesCopy } from "@/components/dashboard/reactionroles-copy";
 
 export default function ReactionRolesPage({ params }: { params: { guildId: string } }) {
   const [loading, setLoading] = useState(true);
@@ -110,6 +111,14 @@ export default function ReactionRolesPage({ params }: { params: { guildId: strin
     if (!decimal || decimal === 0) return "#94a3b8";
     return `#${decimal.toString(16).padStart(6, '0')}`;
   };
+
+  // One card per message, however many reactions it has.
+  const groups: [string, any[]][] = Object.entries(
+    (config.roles as any[]).reduce((all: Record<string, any[]>, rr: any) => {
+      (all[String(rr.message_id)] ||= []).push(rr);
+      return all;
+    }, {}),
+  );
 
   if (loading) {
     return (
@@ -228,38 +237,43 @@ export default function ReactionRolesPage({ params }: { params: { guildId: strin
                   <p className="text-sm text-site-faint italic">No reaction roles configured.</p>
                 </div>
               ) : (
-                config.roles.map((rr: any, idx: number) => {
-                  const roleName = filteredRoles.find(r => String(r.id) === String(rr.role_id))?.name || "Unknown Role";
-                  return (
-                    <div key={idx} className="flex items-center justify-between p-4 bg-site-card/40 rounded-xl border border-site-ink/10">
-                      <div className="flex items-center gap-6">
-                        <div className="flex flex-col">
-                          <span className="text-[10px] uppercase font-bold text-site-faint">Message ID</span>
-                          <span className="text-sm font-mono text-site-body">{rr.message_id}</span>
-                        </div>
-                        <div className="flex flex-col items-center">
-                          <span className="text-[10px] uppercase font-bold text-site-faint">Emoji</span>
-                          <span className="text-lg">{rr.emoji}</span>
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-[10px] uppercase font-bold text-site-faint">Role</span>
-                          <span className="text-sm font-medium text-primary">{roleName}</span>
-                        </div>
+                groups.map(([messageId, items]) => (
+                  <div key={messageId} className="rounded-xl border border-site-ink/10 bg-site-card/40 overflow-hidden">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-site-ink/10">
+                      <div>
+                        <span className="text-sm font-bold text-site-ink">{items[0].channel_name ? `#${items[0].channel_name}` : "Unknown channel"}</span>
+                        <span className="block text-xs font-mono text-site-faint">{messageId}</span>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleDelete(String(rr.message_id), rr.emoji)}
-                        disabled={loadingAction}
-                        className="text-site-ink hover:text-site-ink hover:bg-site-ink/10 h-8 w-8 p-0"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      <span className="text-xs font-bold text-site-muted">{items.length} role{items.length === 1 ? "" : "s"}</span>
                     </div>
-                  );
-                })
+                    <div className="divide-y divide-site-ink/10">
+                      {items.map((rr: any) => {
+                        const roleName = filteredRoles.find(r => String(r.id) === String(rr.role_id))?.name || rr.name || "Unknown Role";
+                        const custom = /^<(a?):\w+:(\d+)>$/.exec(rr.emoji);
+                        return (
+                          <div key={rr.emoji} className="flex items-center justify-between px-4 py-2">
+                            <div className="flex items-center gap-4">
+                              <span className="w-8 text-center text-lg">
+                                {custom
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  ? <img src={`https://cdn.discordapp.com/emojis/${custom[2]}.${custom[1] ? "gif" : "png"}`} alt="emoji" className="inline h-6 w-6" />
+                                  : rr.emoji}
+                              </span>
+                              <span className="text-sm font-medium text-primary">{roleName}</span>
+                            </div>
+                            <Button variant="ghost" size="sm" aria-label={`Remove ${roleName}`} onClick={() => handleDelete(messageId, rr.emoji)} disabled={loadingAction} className="text-site-ink hover:bg-site-ink/10 h-8 w-8 p-0">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))
               )}
             </div>
+
+            <ReactionRolesCopy guildId={params.guildId} panels={groups.length} />
           </div>
         </div>
 
