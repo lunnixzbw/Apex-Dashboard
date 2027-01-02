@@ -17,7 +17,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { MousePointer2, RefreshCcw, Plus, Trash2, BellRing, Info, Save } from "lucide-react";
+import { MousePointer2, RefreshCcw, Plus, Trash2, Pencil, BellRing, Info, Save } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -83,6 +83,27 @@ export default function ReactionRolesPage({ params }: { params: { guildId: strin
       try { setConfig(await api.getRR(params.guildId)); } catch {}
     } catch (error: any) {
       toast.error(error?.message ? `Failed to add reaction role: ${error.message}` : "Failed to add reaction role");
+    } finally {
+      setLoadingAction(false);
+    }
+  };
+
+  const [editing, setEditing] = useState<{ message_id: string; old_emoji: string; emoji: string; role_id: string } | null>(null);
+
+  const saveEdit = async () => {
+    if (!editing) return;
+    if (!editing.emoji.trim() || !editing.role_id) {
+      toast.error("Pick an emoji and a role");
+      return;
+    }
+    setLoadingAction(true);
+    try {
+      await api.updateRR(params.guildId, { edit_role: { ...editing, emoji: editing.emoji.trim() } });
+      setEditing(null);
+      toast.success("Reaction role updated");
+      setConfig(await api.getRR(params.guildId));
+    } catch (error: any) {
+      toast.error(error?.message || "Failed to update reaction role");
     } finally {
       setLoadingAction(false);
     }
@@ -250,6 +271,19 @@ export default function ReactionRolesPage({ params }: { params: { guildId: strin
                       {items.map((rr: any) => {
                         const roleName = filteredRoles.find(r => String(r.id) === String(rr.role_id))?.name || rr.name || "Unknown Role";
                         const custom = /^<(a?):\w+:(\d+)>$/.exec(rr.emoji);
+                        if (editing && editing.message_id === messageId && editing.old_emoji === rr.emoji) {
+                          return (
+                            <div key={rr.emoji} className="flex flex-wrap items-center gap-2 px-4 py-3">
+                              <Input aria-label="Emoji" value={editing.emoji} onChange={(e) => setEditing({ ...editing, emoji: e.target.value })} className="h-10 w-40 bg-site-card/50 border-site-ink/10" />
+                              <select aria-label="Role" value={editing.role_id} onChange={(e) => setEditing({ ...editing, role_id: e.target.value })} className="h-10 flex-1 min-w-[10rem] rounded-md bg-site-card border border-site-ink/10 px-3 text-sm text-site-ink">
+                                <option value="">Select a role...</option>
+                                {filteredRoles.map((role) => <option key={role.id} value={String(role.id)}>{role.name}</option>)}
+                              </select>
+                              <Button size="sm" onClick={saveEdit} disabled={loadingAction}>Save</Button>
+                              <Button size="sm" variant="ghost" onClick={() => setEditing(null)} disabled={loadingAction}>Cancel</Button>
+                            </div>
+                          );
+                        }
                         return (
                           <div key={rr.emoji} className="flex items-center justify-between px-4 py-2">
                             <div className="flex items-center gap-4">
@@ -261,9 +295,14 @@ export default function ReactionRolesPage({ params }: { params: { guildId: strin
                               </span>
                               <span className="text-sm font-medium text-primary">{roleName}</span>
                             </div>
+                            <div className="flex items-center gap-1">
+                            <Button variant="ghost" size="sm" aria-label={`Edit ${roleName}`} onClick={() => setEditing({ message_id: messageId, old_emoji: rr.emoji, emoji: rr.emoji, role_id: String(rr.role_id) })} disabled={loadingAction} className="text-site-ink hover:bg-site-ink/10 h-8 w-8 p-0">
+                              <Pencil className="h-4 w-4" />
+                            </Button>
                             <Button variant="ghost" size="sm" aria-label={`Remove ${roleName}`} onClick={() => handleDelete(messageId, rr.emoji)} disabled={loadingAction} className="text-site-ink hover:bg-site-ink/10 h-8 w-8 p-0">
                               <Trash2 className="h-4 w-4" />
                             </Button>
+                            </div>
                           </div>
                         );
                       })}
